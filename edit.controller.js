@@ -6,11 +6,11 @@
 (function () {
     angular
         .module('cybersponse')
-        .controller('editSocreport100Ctrl', editSocreport100Ctrl);
+        .controller('editSocreport102Ctrl', editSocreport102Ctrl);
 
-    editSocreport100Ctrl.$inject = ['$scope', '$uibModalInstance', 'config', 'Field', 'Entity', '$state', 'toaster', '$timeout', 'appModulesService'];
+    editSocreport102Ctrl.$inject = ['$scope', '$uibModalInstance', 'config', 'Field', 'Entity', '$state', 'toaster', '$timeout', 'appModulesService'];
 
-    function editSocreport100Ctrl($scope, $uibModalInstance, config, Field, Entity, $state, toaster, $timeout, appModulesService) {
+    function editSocreport102Ctrl($scope, $uibModalInstance, config, Field, Entity, $state, toaster, $timeout, appModulesService) {
         $scope.cancel = cancel;
         $scope.save = save;
         $scope.config = config;
@@ -154,9 +154,10 @@
 
                 $scope.debugInfo.totalFields = $scope.fieldsArray.length;
 
-                // Filter fieldsArray for data source fields (text, textarea, object)
+                // Filter fieldsArray for data source fields (text, textarea, rich text, object). Rich text matters: an
+                // incident's Description is richtext, and a saved choice missing from this list showed as blank.
                 $scope.dataSourceFields = $scope.fieldsArray.filter(function(field) {
-                    return field.type === 'text' || field.type === 'textarea' || field.type === 'object';
+                    return ['text', 'textarea', 'richtext', 'html', 'object'].indexOf(field.type) !== -1;
                 });
 
                 // Filter fieldsArray for change number fields (text, textarea, string)
